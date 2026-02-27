@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        
+        class Autobus {
+            #capacidad;
+            #pasajeros = 0;
+            #matricula;
+            #listadoconductores;
+
+            getCapacidad() {
+                return this.#capacidad;
+            }
+
+            setCapacidad(capacidad) {
+                this.#capacidad = capacidad;
+            }
+
+            getPasajeros() {
+                return this.#pasajeros;
+            }
+
+            setPasajeros(pasajeros) {
+                this.#pasajeros = pasajeros;
+            }
+
+            getMatricula() {
+                return matricula;
+            }
+
+            setMatricula(matricula) {
+                this.#matricula = matricula;
+            }
+
+            get listadoconductores() {
+                return this.#listadoconductores;
+            }
+
+            setListadoConductores(listadoConductores) {
+                this.#listadoconductores = listadoConductores;
+            }
+
+            constructor(capacidad=0, pasajeros=0, matricula="", listadoConductores=[]){
+                this.#capacidad = capacidad;
+                this.#pasajeros = pasajeros;
+                this.#matricula = matricula;
+                this.#listadoconductores = listadoConductores;
+            }
+
+            mostrarDatosAutobus() {
+                console.log("La capacidad del autobus es " + this.#capacidad + " su número de pasajeros es " + this.#pasajeros + " su matricula es " + this.#matricula + " y su listado de conductores es " + this.#listadoconductores);
+            }
+
+            subir(numPasajeros) {
+                if (numPasajeros <= (50 - pasajeros)) {
+                pasajeros += numPasajeros;
+                }
+            }
+
+            bajar(numPasajeros) {
+                if (numPasajeros <= pasajeros) {
+                pasajeros -= numPasajeros;
+                
+                }
+            }
+
+            buscarConductor(licencia) {
+                for (let conductor in listadoConductores) {
+                    if (conductor.licencia == licencia) {
+                        return true;
+                    }
+                }
+                return false;
+            }
+
+        }
+
+        class Conductor {
+
+            #nombre;
+            #licencia;
+
+            getLicencia() {
+                return this.#licencia;
+            }
+
+            setLicencia(licencia) {
+                this.#licencia = licencia;
+            }
+
+            getNombre() {
+                return this.#licencia;
+            }
+
+            setNombre(nombre) {
+                this.#nombre = nombre;
+            }
+
+            constructor(nombre, licencia) {
+                this.#nombre = nombre;
+                this.#licencia = licencia;
+            }
+
+            mostrarDatosConductor() {
+                console.log("El nombre del conductor es: " + nombre + " y su licencia es: " + licencia);
+            }
+        }
+
+
+        function main(){
+
+                conductor = new Conductor("Mario", "1231");
+                autobus = new Autobus(4, 3, "1234ABC", [conductor]);
+                autobus.mostrarDatosAutobus();
+                autobus.subir(8);
+                autobus.mostrarDatosAutobus();
+
+        }
+
+        main();
+
+
+
+</script>
+</body>
+</html>
